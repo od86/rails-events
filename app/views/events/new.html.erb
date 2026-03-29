@@ -1,0 +1,32 @@
+<div style="display: flex; gap: 16px;">
+  <div><%= link_to "View All Events", events_path %></div>
+  <% if user_signed_in? %>
+    <div><%= link_to "Create Event", new_event_path %></div>
+    <div><%= link_to "Sign Out", destroy_user_session_path, data: { turbo_method: :delete } %></div>
+  <% else %>
+    <div><%= link_to "Create Account", new_user_registration_path %> </div>
+    <div><%= link_to "Sign In", new_user_session_path %></div>
+  <% end %>
+</div>
+
+<h2>Create new Event</h2>
+<%= form_with model: @event do |form| %>
+  <div style="display: flex; flex-direction: column; gap: 8px;">
+    <div class="field" style="display: flex; gap: 16px;">
+      <div><%= form.label :name, "Event Name:" %></div>
+      <div><%= form.text_field :name %></div>
+    </div>
+  
+    <div class="field" style="display: flex; gap: 16px;">
+      <div><%= form.label :date, "Event Date:" %></div>
+      <div><%= form.date_field :date %></div>
+    </div>
+  
+    <div class="field" style="display: flex; gap: 16px;">
+      <div><%= form.label :location, "Event Location:" %></div>
+      <div><%= form.text_field :location %></div>
+    </div>
+  
+    <div class="action-field"><%= form.submit "Create Event" %></div>
+  </div>
+<% end %>
