@@ -1,0 +1,20 @@
+<div style="display: flex; gap: 16px;">
+  <div><%= link_to "View All Events", events_path %></div>
+  <% if user_signed_in? %>
+    <div><%= link_to "Create Event", new_event_path %></div>
+    <div><%= link_to "Sign Out", destroy_user_session_path, data: { turbo_method: :delete } %></div>
+  <% else %>
+    <div><%= link_to "Create Account", new_user_registration_path %> </div>
+    <div><%= link_to "Sign In", new_user_session_path %></div>
+  <% end %>
+</div>
+
+<div><h2><%= @event.name %></h2></div>
+<div>Date: <strong><%= @event.date %></strong></div>
+<div>Location: <strong><%= @event.location %></strong></div>
+<div>
+  Host: 
+  <strong>
+    <%= link_to "#{User.find(@event.creator_id).email.split('@')[0].capitalize }", User.find(@event.creator_id) %>
+  </strong>
+</div>
