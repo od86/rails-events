@@ -12,5 +12,10 @@
 
 <h2>Would you like to attend the event?</h2>
 <%= form_with model: @event_attendance do |form| %>
-  <div><%= form.submit "Attend Event" %></div>
+  <div>
+    <div><%= form.label :event_name, "Event Name:" %></div>
+    <div><%= form.text_field :event_name %></div>
+  </div>
+  
+  <%= form.submit "Attend Event" %>
 <% end %>
