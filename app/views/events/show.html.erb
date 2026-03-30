@@ -18,3 +18,7 @@
     <%= link_to "#{User.find(@event.creator_id).email.split('@')[0].capitalize }", User.find(@event.creator_id) %>
   </strong>
 </div>
+
+<% if user_signed_in? %>
+  <div><%= link_to "Attend Event", new_event_attendance_path %></div>
+<% end %>
