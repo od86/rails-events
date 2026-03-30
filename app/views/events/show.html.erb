@@ -10,7 +10,6 @@
     <div><%= link_to "Sign In", new_user_session_path %></div>
   <% end %>
 </div>
-
 <div><h2><%= @event.name %></h2></div>
 <div>Date: <strong><%= @event.date %></strong></div>
 <div>Location: <strong><%= @event.location %></strong></div>
@@ -20,3 +19,10 @@
     <%= link_to "#{User.find(@event.creator_id).email.split('@')[0].capitalize }", User.find(@event.creator_id) %>
   </strong>
 </div>
+<br>
+<div>Attendees:</div>
+<% @event.attendees.each do |attendee| %>
+  <div>
+    <%= link_to "#{User.find(attendee.attendee_id).name.capitalize }", User.find(attendee.attendee_id) %>
+  </div>
+<% end %>
