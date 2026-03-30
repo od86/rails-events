@@ -4,6 +4,7 @@ Rails.application.routes.draw do
 
   resources :events, only: [ :index, :new, :create, :show ]
   resources :users, only: [ :show ]
+  resources :event_attendances, only: [ :new, :create ]
 
   root "events#index"
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
