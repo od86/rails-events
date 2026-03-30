@@ -2,6 +2,7 @@
   <div><%= link_to "View All Events", events_path %></div>
   <% if user_signed_in? %>
     <div><%= link_to "Create Event", new_event_path %></div>
+    <div><%= link_to "Attend an Event", new_event_attendance_path %></div>
     <div><%= link_to "Sign Out", destroy_user_session_path, data: { turbo_method: :delete } %></div>
   <% else %>
     <div><%= link_to "Create Account", new_user_registration_path %> </div>
@@ -18,7 +19,3 @@
     <%= link_to "#{User.find(@event.creator_id).email.split('@')[0].capitalize }", User.find(@event.creator_id) %>
   </strong>
 </div>
-
-<% if user_signed_in? %>
-  <div><%= link_to "Attend Event", new_event_attendance_path %></div>
-<% end %>
