@@ -18,6 +18,20 @@
 <% end %>
 
 <h3>Event Attendee:</h3>
-<% @user.attendances.each do |attendance| %>
-  <div><%= link_to "#{Event.find(attendance.attended_event.id).name}", Event.find(attendance.attended_event.id) %></div>
+<p>Past Events:</p>
+<% Event.where(date: ..(Time.now.midnight)).each do |event| %>
+  <% event.attendees.each do |attendance| %>
+    <% if attendance.attendee.id == @user.id %>
+      <div><%= link_to "#{event.name}", event %></div>
+    <% end %>
+  <% end %>
+<% end %>
+<br>
+<p>Future Events:</p>
+<% Event.where(date: (Time.now.midnight)..).each do |event| %>
+  <% event.attendees.each do |attendance| %>
+    <% if attendance.attendee.id == @user.id %>
+      <div><%= link_to "#{event.name}", event %></div>
+    <% end %>
+  <% end %>
 <% end %>
